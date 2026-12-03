@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Physical settlement and the expiry-day closing rush}
+\label{tab:settlement}
+\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+Comparison & Estimate (pp) & s.e. & $p$, stock & $p$, two-way & Stock-days \\
+\midrule
+Stocks moved against stocks not yet moved & $-$5.04 & 1.65 & 0.004 & 0.003 & 1{,}029 \\
+Each batch against the last batch only & $-$4.82 & 1.73 & 0.008 & 0.006 & 2{,}205 \\
+Expiry days from January 2017, not 2018 & $-$6.44 & 1.81 & 0.001 & 0.001 & 1{,}617 \\
+Expiry-day share, not differenced & $-$4.39 & 1.74 & 0.015 & 0.014 & 1{,}029 \\
+Placebo: false move six months earlier & $-$1.15 & 2.42 & 0.636 & 0.632 & 945 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Outcome: a stock's share of the day's volume traded from 15:00 to 15:30 on a monthly expiry day minus its average share in 15:00 to 15:30 over its previous 15 other kept days (last row: the expiry-day share itself), regressed on an indicator that the stock's derivatives were settled by delivery at that expiry, with stock and expiry-day fixed effects; expiry days from January 2018 to September 2019 (before the last batch moved) unless stated. Second row: one data set per batch (July 2018, April and July 2019) with the stocks of the October 2019 batch as controls, fixed effects by data set (Cengiz et al. 2019). Placebo: each stock of the early batches given a false move six months before its real one, its days from the real move dropped. Standard errors (s.e.) clustered by stock, $p$ from the $t$-distribution; two-way: by stock and expiry day.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

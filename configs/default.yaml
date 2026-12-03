@@ -1,0 +1,35 @@
+# Paths are relative to the repository root unless absolute. Licensed one-minute bars are not distributed:
+# point IVP_MINUTE_DIRS (folders separated by ";") at your own Kite Connect downloads, one parquet per symbol
+# with columns date, open, high, low, close, volume. When a minute appears in several folders, the last wins.
+paths:
+  minute_dirs:
+    - data/raw/minute          # one-minute bars, one parquet file per symbol
+    - data/raw/kite_topup      # later downloads (a minute found in several folders: the last folder wins)
+  cash_panel: data/raw/nse_cash_eq.parquet   # NSE daily cash bhavcopies, 2001-2025, stacked
+  p02_fo_dir: data/raw/nse/fo                # NSE daily F&O bhavcopies (zip files), 2001-2025
+
+sample:
+  start: "2016-01-01"
+  main_end: "2026-07-31"          # last day of the 30-minute closing-VWAP regime
+  auction_start: "2026-08-03"     # closing auction for F&O stocks; continuous trading ends at 15:15
+  auction_end: "2026-12-04"       # the auction moves to 15:30-15:40 from 2026-12-07
+  test_years: [2020, 2021, 2022, 2023, 2024, 2025, 2026]
+  tune_train: ["2016-01-01", "2017-12-31"]
+  tune_valid: ["2018-01-01", "2019-12-31"]
+
+regimes:
+  - {start: "2016-01-01", end: "2026-07-31", open: "09:15", close: "15:30"}
+  - {start: "2026-08-03", end: "2026-12-04", open: "09:15", close: "15:15"}
+
+universe:
+  rank_year: 2015
+  n: 50
+  minute_data_from: "2016-01-31"
+
+bins:
+  width: 15
+  min_fraction: 0.8      # minutes with trades, as a share of session minutes
+  max_zero_bins: 5
+  max_gap: 30            # longest gap between consecutive bars, minutes
+
+seed: 0

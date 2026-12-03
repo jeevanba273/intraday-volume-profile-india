@@ -1,0 +1,25 @@
+data/raw/
+results/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+paper/main.pdf
+paper/supplement.pdf
+paper/build.log
+paper/*.fls
+paper/*.fdb_latexmk
+data/derived/
+# request logs written by broker SDKs
+logs/
+
+# local secrets (never committed)
+.env
+.env.*
+

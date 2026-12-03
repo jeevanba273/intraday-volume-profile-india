@@ -1,0 +1,512 @@
+[
+ {
+  "file": "kite_1m/INFY.parquet",
+  "bytes": 15555553,
+  "sha256": "5660e260f413326d6a53f36800bb3688c8bdd6967e057a055863dd88b8f56780"
+ },
+ {
+  "file": "kite_topup/INFY.parquet",
+  "bytes": 111155,
+  "sha256": "abc0c507a318f9be755c80b3dae5159d2e1e8288e40425bc0983f9650681d772"
+ },
+ {
+  "file": "kite_1m/SUNPHARMA.parquet",
+  "bytes": 16303361,
+  "sha256": "b614f231ee718afd55d9c8416d2aa4fa59258280ac6f1c48be6e15a5dbf7b232"
+ },
+ {
+  "file": "kite_topup/SUNPHARMA.parquet",
+  "bytes": 102578,
+  "sha256": "7a735831dd8c6da7dc7054e43df8d0ab40a75cae9edca4bad37f4009564ec9ac"
+ },
+ {
+  "file": "kite_1m/SBIN.parquet",
+  "bytes": 17426492,
+  "sha256": "9704ddcabec15da00c6940c06b2862eb6938393e10cb006e5b2ad8e6f1d70341"
+ },
+ {
+  "file": "kite_topup/SBIN.parquet",
+  "bytes": 114509,
+  "sha256": "9c6f924de8d2e9a0c59b39c5dec3800f889940894e4d6db3b8584cf7f419dd19"
+ },
+ {
+  "file": "kite_1m/ICICIBANK.parquet",
+  "bytes": 17704506,
+  "sha256": "c926aaa38d4bd1d940b6c13a456976e531e01904440ddf30f35037399a2e0538"
+ },
+ {
+  "file": "kite_topup/ICICIBANK.parquet",
+  "bytes": 108140,
+  "sha256": "c9d7732549e13c7330a66c001d6d83f6e416d82037687a625317f9a1b8f51488"
+ },
+ {
+  "file": "kite_1m/AXISBANK.parquet",
+  "bytes": 16337348,
+  "sha256": "487b64d35d75f112e7a9b2314f151d3f30c254916f51629d74d5caf8373b8fb1"
+ },
+ {
+  "file": "kite_topup/AXISBANK.parquet",
+  "bytes": 109730,
+  "sha256": "30247c3a5bf026b73add6c32892c9279e10fa333ea09fc04c08d1d9f00db3028"
+ },
+ {
+  "file": "kite_1m/RELIANCE.parquet",
+  "bytes": 16534780,
+  "sha256": "bd651e449c35c759d3179ab398e41ea5d00c313d0864075db69aa1dec04697c4"
+ },
+ {
+  "file": "kite_topup/RELIANCE.parquet",
+  "bytes": 105876,
+  "sha256": "a63f7883a5afeef6e2fe27b7803e6a3d52e61041415d7f23ee6839e649730a07"
+ },
+ {
+  "file": "kite_1m/TMPV.parquet",
+  "bytes": 17287496,
+  "sha256": "5cb157945b0c8eab889932f03306d422cdce3b0dea0378f4ed0083e24a56fb48"
+ },
+ {
+  "file": "kite_topup/TMPV.parquet",
+  "bytes": 100647,
+  "sha256": "ba83dacb749b017597bf56fc1151f4a7034c9022a628d2ec232d756ca96a334e"
+ },
+ {
+  "file": "kite_1m/LT.parquet",
+  "bytes": 17327370,
+  "sha256": "54fd50ca4547dd08c2704d590c0d4143d9af0ac518535e2540f63e3d187db179"
+ },
+ {
+  "file": "kite_topup/LT.parquet",
+  "bytes": 105728,
+  "sha256": "35ed75561ca1bdc16438bf2aa96e50b1c6ef42a67397dc0e465798dd27d50997"
+ },
+ {
+  "file": "kite_1m/TCS.parquet",
+  "bytes": 17602920,
+  "sha256": "a40d6edd117c0e702b9e6515b31fd371a6058b054d6a21dd0d1e14b8848f1312"
+ },
+ {
+  "file": "kite_topup/TCS.parquet",
+  "bytes": 121314,
+  "sha256": "3ec86266a103676989719fbc718969bb52cc6fb582b331ff1d19f7677b5ea52b"
+ },
+ {
+  "file": "kite_1m/YESBANK.parquet",
+  "bytes": 16582145,
+  "sha256": "a630debdeae3eb288620e6129420a379be36808fcfdea9936b57a65146c48807"
+ },
+ {
+  "file": "kite_topup/YESBANK.parquet",
+  "bytes": 93815,
+  "sha256": "dcc8b4027f7cb0309e169f72945cae1e1ef9bbaf2fe08c0d569a99808301c9be"
+ },
+ {
+  "file": "kite_1m/ITC.parquet",
+  "bytes": 15875090,
+  "sha256": "a6dad2a47d6e27f7604b46180e0abaf7aea90b97c08e51f24f1be29eb58c8f26"
+ },
+ {
+  "file": "kite_topup/ITC.parquet",
+  "bytes": 102523,
+  "sha256": "db542b42ef7ea8f007c181e459b99999edf2ec67129e7bb6deb1c155d7ad2b98"
+ },
+ {
+  "file": "kite_1m/LUPIN.parquet",
+  "bytes": 16537355,
+  "sha256": "92b4b6f068006c6b363df72b80ecff35d94304a9159af0499ada71d61aebf0d6"
+ },
+ {
+  "file": "kite_topup/LUPIN.parquet",
+  "bytes": 111018,
+  "sha256": "d2e74104d4dee2c063c43e12370fae01298641908c60d3bf8b88d5d8fc72bb88"
+ },
+ {
+  "file": "kite_1m/WOCKPHARMA.parquet",
+  "bytes": 16228414,
+  "sha256": "b04ec3430afe91f011eb5edce858288d4b1144da814ecc60fb50d83c0fb74ec9"
+ },
+ {
+  "file": "kite_topup/WOCKPHARMA.parquet",
+  "bytes": 128972,
+  "sha256": "c956bf4c0ba69d4b0469f7938b7cb2fbdff9171139cbe088ce12af7a3a8cf452"
+ },
+ {
+  "file": "kite_1m/MARUTI.parquet",
+  "bytes": 19842101,
+  "sha256": "284a13623980a5ea7edef993bc83ea942330be91c57059439cecc5680fcc209b"
+ },
+ {
+  "file": "kite_topup/MARUTI.parquet",
+  "bytes": 107840,
+  "sha256": "d77bfba0fe01f858f5d652be77fe32f6f3e9c8d1d05a9ce16bc44094d7da442f"
+ },
+ {
+  "file": "kite_1m/HCLTECH.parquet",
+  "bytes": 15841362,
+  "sha256": "49ebe997fa4194bcdf2102356288c03e1ab65767c01407aefe67b5f1a0dbbe5d"
+ },
+ {
+  "file": "kite_topup/HCLTECH.parquet",
+  "bytes": 111778,
+  "sha256": "4fe69bc3a1b24aa7315f18a1851c386dacedc8e242e18d15a0eafa7ca6bf48c0"
+ },
+ {
+  "file": "kite_1m/BHARTIARTL.parquet",
+  "bytes": 16154658,
+  "sha256": "9418ed2071a3e6cd35a8c176ced1e78c2ff63efb24a3d72d75b31468e6559491"
+ },
+ {
+  "file": "kite_topup/BHARTIARTL.parquet",
+  "bytes": 114474,
+  "sha256": "d53bfafab9225181fec1532a6b03a31ed71cc79180a29ba607606631dc842b2e"
+ },
+ {
+  "file": "kite_1m/HDFCBANK.parquet",
+  "bytes": 15245792,
+  "sha256": "8eb736ea4f10693492ab81e261f388744dc26a71b1a02e46e44d717da879d61f"
+ },
+ {
+  "file": "kite_topup/HDFCBANK.parquet",
+  "bytes": 118279,
+  "sha256": "f274919000f44771332e407a98b15db3fc3eb741dba3918427c9f883d1f8d1c7"
+ },
+ {
+  "file": "kite_1m/DRREDDY.parquet",
+  "bytes": 15538464,
+  "sha256": "51f518cfa6e78f92b7997120201dd96689f60d49a0779d3e51da64d70859a955"
+ },
+ {
+  "file": "kite_topup/DRREDDY.parquet",
+  "bytes": 94867,
+  "sha256": "85c9ef6037a02f0a881024a8bc1de5109aec233e3c4d2d52cc4cf59a7b980581"
+ },
+ {
+  "file": "kite_1m/TATASTEEL.parquet",
+  "bytes": 15069248,
+  "sha256": "c313e5db803260a87b83500e175849a3b8c5a2f551a264200c146048c0a030c7"
+ },
+ {
+  "file": "kite_topup/TATASTEEL.parquet",
+  "bytes": 123932,
+  "sha256": "a12d8ac76e9bfddc3a4cdc678019877125d4483dea0a3e8d5baa66efa68579c1"
+ },
+ {
+  "file": "kite_1m/COALINDIA.parquet",
+  "bytes": 15129256,
+  "sha256": "dc6f4a0234b39ba18f113c406773dd08a22cb9942582a7d230e373696a1da3f0"
+ },
+ {
+  "file": "kite_topup/COALINDIA.parquet",
+  "bytes": 99366,
+  "sha256": "d467097da7c361ecd682f00516005ecf8ec40ad2e46da056f621a35b6d06b67c"
+ },
+ {
+  "file": "kite_1m/AUROPHARMA.parquet",
+  "bytes": 15935365,
+  "sha256": "c2d89da0dc7a8f8253507e605c94ffac913cdecc7941b5a11778af428c6dc085"
+ },
+ {
+  "file": "kite_topup/AUROPHARMA.parquet",
+  "bytes": 99886,
+  "sha256": "0a3dcf7c83f512502ad2a28021c96cbab5a4a3bb7a0681ff18799666d5f0c6d4"
+ },
+ {
+  "file": "kite_1m/TECHM.parquet",
+  "bytes": 15306485,
+  "sha256": "8089cebbace3d96b5141e56d121e77d7b889f2637ef94520fd0eb5f0f0572b00"
+ },
+ {
+  "file": "kite_topup/TECHM.parquet",
+  "bytes": 106696,
+  "sha256": "b5bdf2e5226ae660796dd26faef065def64154398d9714758cdd6633d1abd045"
+ },
+ {
+  "file": "kite_1m/HEROMOTOCO.parquet",
+  "bytes": 17486989,
+  "sha256": "3be706e70b78705f93c338870a97bb3baba96e01bdefbf8cde6e402aff1325ea"
+ },
+ {
+  "file": "kite_topup/HEROMOTOCO.parquet",
+  "bytes": 102771,
+  "sha256": "05853f1a20d85b1e9bbba0dd3672c28e1338d13ec929691b9b694f7efeedb8d6"
+ },
+ {
+  "file": "kite_1m/EICHERMOT.parquet",
+  "bytes": 17319796,
+  "sha256": "631441d7dca9f203f596d324b48c5088a0b1f2c0a2b68963b1a8c8cbc42f09e2"
+ },
+ {
+  "file": "kite_topup/EICHERMOT.parquet",
+  "bytes": 106826,
+  "sha256": "ffd8b34677cafe847c7456bd83736296f46ffa639f49abe348a74c22c7970818"
+ },
+ {
+  "file": "kite_1m/HINDUNILVR.parquet",
+  "bytes": 15768782,
+  "sha256": "bff5cf50d6ca2c7b0fc15f081ba844d2760404907e6efe82d9a799fb30d8e93f"
+ },
+ {
+  "file": "kite_topup/HINDUNILVR.parquet",
+  "bytes": 113643,
+  "sha256": "74a6b7fbee76c79f7d0384680b32db4c16da25d614a1bf721d864770222859ac"
+ },
+ {
+  "file": "kite_1m/M_M.parquet",
+  "bytes": 16811294,
+  "sha256": "b926ae3abd15d7fe65b3f3ad56507447d8b9992bc7cce0edfdbf16a5af14cef6"
+ },
+ {
+  "file": "cash_history/M&M.parquet",
+  "bytes": 16463958,
+  "sha256": "ef608d3b36b25e58b3f6762f78d47d39a34980765985e37bf33e1325416496f3"
+ },
+ {
+  "file": "kite_topup/M&M.parquet",
+  "bytes": 1724106,
+  "sha256": "f47382c33e75014c4c45df5e35c41351fb16816fc494d6d7e23edb938e605bd9"
+ },
+ {
+  "file": "kite_extra/M&M.parquet",
+  "bytes": 116854,
+  "sha256": "ba723cf4dd3f356ed27d2cdd1bd27d515406597baa61cc7567235bf9f45d7146"
+ },
+ {
+  "file": "kite_1m/SAMMAANCAP.parquet",
+  "bytes": 17488003,
+  "sha256": "c6d3677c36933b1001acf50b93be2e47fc9279543f45285b6ffb67bd3180842b"
+ },
+ {
+  "file": "kite_topup/SAMMAANCAP.parquet",
+  "bytes": 124140,
+  "sha256": "591c2ffc3e47170a7e5e5575b109da9d45e89a43f9a5f94579b5621a93b33ddd"
+ },
+ {
+  "file": "kite_1m/TATAELXSI.parquet",
+  "bytes": 18552625,
+  "sha256": "057fc76c593d1ce7091202aad08940e042e6ec8abc0f5a7028b4e584ad24e09e"
+ },
+ {
+  "file": "kite_topup/TATAELXSI.parquet",
+  "bytes": 110623,
+  "sha256": "b20fa8406c324768c53792e191d29962d8515006b1501042db2deba96c7a0a7a"
+ },
+ {
+  "file": "kite_1m/ASHOKLEY.parquet",
+  "bytes": 14929996,
+  "sha256": "8ae69f318414d78c533c861c9862f4d5195e2d2ee3b4c6796c5ec6e4f0f93f14"
+ },
+ {
+  "file": "kite_topup/ASHOKLEY.parquet",
+  "bytes": 126635,
+  "sha256": "0c9ef15381a78205f6588d5b4a98de3add059a7494879e38d4b1a5bc8b2193a3"
+ },
+ {
+  "file": "kite_1m/ONGC.parquet",
+  "bytes": 15392970,
+  "sha256": "b30b18dca9381d9e8b3878559e2007fc16ce056eb418d4cbd06f7732de500f24"
+ },
+ {
+  "file": "kite_topup/ONGC.parquet",
+  "bytes": 105160,
+  "sha256": "5b90f8ed5b905190410469088de27c162a991b0e50af3c2cae35aa0c7e9324e2"
+ },
+ {
+  "file": "kite_1m/BANKBARODA.parquet",
+  "bytes": 16063607,
+  "sha256": "85f9e4e89cf4ad896fa2ad224dbef0fe1a02ffef1dce674f3ce8695cd946c3db"
+ },
+ {
+  "file": "kite_topup/BANKBARODA.parquet",
+  "bytes": 120014,
+  "sha256": "41b5b110475449dae8bb9446f70d7fcd80082d7943d92892d591d1c6d3bb2ec4"
+ },
+ {
+  "file": "kite_1m/BPCL.parquet",
+  "bytes": 14630460,
+  "sha256": "efd64171498616e68361e8fd9122a420eb05350f2273ef63b973ab02242bf134"
+ },
+ {
+  "file": "kite_topup/BPCL.parquet",
+  "bytes": 97718,
+  "sha256": "3eeb81bd34f8c3b2f0891b01d15a26ad1c4ff3564a7fc402c5cdf8aa16f4db88"
+ },
+ {
+  "file": "kite_1m/DLF.parquet",
+  "bytes": 15722463,
+  "sha256": "1d732656ecb0fb47fa41f677e6b5def5e21d214d7cc7dc39778f29d75ab603ea"
+ },
+ {
+  "file": "kite_topup/DLF.parquet",
+  "bytes": 107248,
+  "sha256": "47a9be569bb71857fda4915c366177185c85a43fe9e4b05dd02c914332490c3f"
+ },
+ {
+  "file": "kite_1m/CIPLA.parquet",
+  "bytes": 15764229,
+  "sha256": "911bb9648f92c33bd376a346847cbe9fb998c65a4fe62ba9d736b1dc8e1b0a4b"
+ },
+ {
+  "file": "kite_topup/CIPLA.parquet",
+  "bytes": 101973,
+  "sha256": "583ac49a29f8dcbce8a5f7f077fdbed20bde8a4412baef324ce1e90c88b1b74e"
+ },
+ {
+  "file": "kite_1m/LICHSGFIN.parquet",
+  "bytes": 15572448,
+  "sha256": "ab41824aeb34279a21426e6324f5df6f560579f2fcaaa502f9e3f258f20c1d5f"
+ },
+ {
+  "file": "kite_topup/LICHSGFIN.parquet",
+  "bytes": 102071,
+  "sha256": "a36750403de3fa4546e5381faccb5e4ef69d9c90255352358e5d87412a30e8c5"
+ },
+ {
+  "file": "kite_1m/KOTAKBANK.parquet",
+  "bytes": 13850403,
+  "sha256": "e25cd09b000628bb20869bc8fec06c97214da65e6e28b617791f6a9b89eefa06"
+ },
+ {
+  "file": "kite_topup/KOTAKBANK.parquet",
+  "bytes": 106421,
+  "sha256": "e34b55883c89107c95d10571f16ac384bffdc51779263e92c625376dd0d38d03"
+ },
+ {
+  "file": "kite_1m/BHARATFORG.parquet",
+  "bytes": 16395119,
+  "sha256": "1c94e20f88ddb1a09ca742d4aa028d7c13d6010267179fcf61617fcfda957542"
+ },
+ {
+  "file": "kite_topup/BHARATFORG.parquet",
+  "bytes": 111505,
+  "sha256": "94d288e1bdb953815285b755932ae325607eef2d6de6eb491289c2c97777d53e"
+ },
+ {
+  "file": "kite_1m/ASIANPAINT.parquet",
+  "bytes": 16675232,
+  "sha256": "3ed285e2e1ca17cb0f57b292e1f5019fa9197a80de1258da0d252a85e75e6b48"
+ },
+ {
+  "file": "kite_topup/ASIANPAINT.parquet",
+  "bytes": 105768,
+  "sha256": "1613afdc7f56bad32d806e1e208472e083a3329e145ebc88e17a24c71f90733d"
+ },
+ {
+  "file": "kite_1m/HINDPETRO.parquet",
+  "bytes": 15323740,
+  "sha256": "a01f3dbf634f04199c103901c9996a1c5555651eb7cf5e1a0f0b7f4d3cea5a50"
+ },
+ {
+  "file": "kite_topup/HINDPETRO.parquet",
+  "bytes": 97081,
+  "sha256": "bd144de4f4ba75881110fd42f7bb084098f57d9e8c6a5bb959876263c03896a6"
+ },
+ {
+  "file": "kite_1m/ADANIPORTS.parquet",
+  "bytes": 16092775,
+  "sha256": "57a7c56757095903fd6c69d18704fdd1f5a46e09ecb803857dcc8baf33aa8c70"
+ },
+ {
+  "file": "kite_topup/ADANIPORTS.parquet",
+  "bytes": 102050,
+  "sha256": "4c9d9b5254555da3fab229801535602971b4c151b09d75fe0ce1dee99ba0a988"
+ },
+ {
+  "file": "kite_1m/VEDL.parquet",
+  "bytes": 15666260,
+  "sha256": "e66853c1aa1672e2b407c6d208fbb010ece64a0dbe0972b2ba0585db9ae0fdb8"
+ },
+ {
+  "file": "kite_topup/VEDL.parquet",
+  "bytes": 127002,
+  "sha256": "512a2779f5dc50c3eaff0d6fb15e72f57fbf6e46e37e6a2517f93cafa34f28c6"
+ },
+ {
+  "file": "kite_1m/JINDALSTEL.parquet",
+  "bytes": 16033002,
+  "sha256": "fd50bdce801ee6094de8779abf0082a3ddd53d90a79771a419a0b3e25b7111a5"
+ },
+ {
+  "file": "kite_topup/JINDALSTEL.parquet",
+  "bytes": 95369,
+  "sha256": "052877e16fb4dbdc27b544bd29a93f557bbce5cd0dd50ce352f13d419f01ee51"
+ },
+ {
+  "file": "kite_1m/GLENMARK.parquet",
+  "bytes": 16125009,
+  "sha256": "a68002688111df1ef5655830f490d54f50aa9408dda40b6500603abc8876364f"
+ },
+ {
+  "file": "kite_topup/GLENMARK.parquet",
+  "bytes": 114086,
+  "sha256": "bc3e49e53dec1ffdd625bc63fa173842a4b2f8a8894b8b4b6ba6411df18bfd7d"
+ },
+ {
+  "file": "kite_1m/SUZLON.parquet",
+  "bytes": 13587616,
+  "sha256": "7b1bf88fa461a9c44008570e0c174fe59bb2f4797b41df50eff65028a07b6842"
+ },
+ {
+  "file": "kite_topup/SUZLON.parquet",
+  "bytes": 100654,
+  "sha256": "0c858e02d2dc34e8e4b6977404dfd439719888e5823f641ddba0fe0192408a75"
+ },
+ {
+  "file": "kite_1m/UPL.parquet",
+  "bytes": 15580992,
+  "sha256": "474f4011ee9060e870eb8246fde7a1c0eac8b06dfe72444cb542afda18ed5902"
+ },
+ {
+  "file": "kite_topup/UPL.parquet",
+  "bytes": 100561,
+  "sha256": "cd1d280f81c70d18f47c87286ecb56d57eea9bc07b29f2ef5e51c4e24dcaa9fb"
+ },
+ {
+  "file": "kite_1m/INDUSTOWER.parquet",
+  "bytes": 15301473,
+  "sha256": "dd4334bb5b61aa49b3fd381debaac9a012085590498460a276a381a27f492b21"
+ },
+ {
+  "file": "kite_topup/INDUSTOWER.parquet",
+  "bytes": 97752,
+  "sha256": "fdeb0ba92767ed26659e20fcd928a2e6256162ed53db1d66ee0d20fb834c026d"
+ },
+ {
+  "file": "kite_1m/WIPRO.parquet",
+  "bytes": 14580588,
+  "sha256": "43c22028a57a30f6c737302ef8f563b7acd581bfb18343d311b9d0600dd10854"
+ },
+ {
+  "file": "kite_topup/WIPRO.parquet",
+  "bytes": 119003,
+  "sha256": "ecba1fbd156200c72975e90c435717f5fc8edd1073251e0b0674751035303078"
+ },
+ {
+  "file": "kite_1m/INDUSINDBK.parquet",
+  "bytes": 16901159,
+  "sha256": "601b28436fd5ce6c3bdf80eee65785e81ff82d9c2df04abaf50e43ceb25a6d8e"
+ },
+ {
+  "file": "kite_topup/INDUSINDBK.parquet",
+  "bytes": 116555,
+  "sha256": "ca866b1e434f90dd910cde30d1c474bc10619be99a56a68bb61ea0a8ad0e86e0"
+ },
+ {
+  "file": "kite_1m/BAJAJ-AUTO.parquet",
+  "bytes": 14843799,
+  "sha256": "baa2aecbbc59adfad2e43597ce71b13ee52e21964c9951ecc7c8bdecbe3edf32"
+ },
+ {
+  "file": "kite_topup/BAJAJ-AUTO.parquet",
+  "bytes": 94884,
+  "sha256": "89e1903af3a7162f0bfaf8a875a262cbcb28a248eef58e262f336cc63b7f9c60"
+ },
+ {
+  "file": "kite_1m/MOTHERSON.parquet",
+  "bytes": 15014613,
+  "sha256": "913bbee2fa54d2948c9d1e9805713911c351b599d50172714640ca964ecd1bfd"
+ },
+ {
+  "file": "kite_topup/MOTHERSON.parquet",
+  "bytes": 116476,
+  "sha256": "65b61f53b9f288718dd6712aa8dc7715741350a00a243261be187575aeeb706f"
+ }
+]

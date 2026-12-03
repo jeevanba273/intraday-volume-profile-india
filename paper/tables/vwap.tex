@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Tracking error of VWAP schedules built from the forecasts}
+\label{tab:vwap}
+\footnotesize
+\begin{tabular}{lrrrrrrc}
+\toprule
+Model & Mean & Median & 90th pct. & RMS & Reduction (\%) & DM $p$, RM & MCS \\
+\midrule
+Rolling mean (RM) & 12.07 & 5.81 & 27.43 & 27.65 & 0.0 &  & no \\
+RM, expiry days apart & 12.08 & 5.82 & 27.49 & 27.75 & $-$0.1 & 0.630 & no \\
+Exponential mean & 12.02 & 5.76 & 27.40 & 27.65 & 0.4 & $<$0.001 & no \\
+Pooled mean & 12.03 & 5.81 & 27.37 & 27.48 & 0.3 & $<$0.001 & no \\
+Component model (BDF) & 12.07 & 6.04 & 27.40 & 26.42 & 0.0 & 0.933 & no \\
+Linear (ridge) & 11.76 & 5.59 & 26.53 & 30.14 & 2.6 & $<$0.001 & yes \\
+Linear + trees & 11.76 & 5.59 & 26.48 & 30.17 & 2.5 & $<$0.001 & yes \\
+LightGBM & 11.74 & 5.58 & 26.53 & 27.68 & 2.7 & $<$0.001 & yes \\
+LSTM network & 11.82 & 5.56 & 26.77 & 30.21 & 2.1 & 0.001 & no \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item A schedule set before the open trades the forecast share of an order in each 15-minute bin at that bin's volume-weighted average price (typical price of the one-minute bars weighted by volume); the tracking error is its absolute deviation from the day's VWAP, in basis points, for each stock-day. Mean, median, 90th percentile and root mean square (RMS) over stock-days. Reduction: one minus the mean tracking error over the rolling mean's. DM $p$: Diebold--Mariano test on the daily cross-stock mean tracking error against the rolling mean. MCS: in the 90\% model confidence set on the daily mean tracking error. No price impact is modelled.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

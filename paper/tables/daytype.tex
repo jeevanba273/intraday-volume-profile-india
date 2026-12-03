@@ -1,0 +1,34 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Ordinary and expiry days}
+\label{tab:daytype}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model & MSE & Gain (\%) & $p$ & Tracking error (bp) & $p$ \\
+\midrule
+\multicolumn{6}{l}{\textit{Ordinary days (77{,}049 stock-days)}} \\
+Rolling mean (RM) & 6.972 & 0.0 &  & 11.98 &  \\
+RM, expiry days apart & 6.976 & $-$0.1 & 0.064 & 12.06 & $<$0.001 \\
+Exponential mean & 6.926 & 0.7 & $<$0.001 & 11.93 & $<$0.001 \\
+Component model (BDF) & 7.214 & $-$3.5 & $<$0.001 & 11.97 & 0.737 \\
+Linear (ridge) & 6.778 & 2.8 & $<$0.001 & 11.76 & 0.009 \\
+LightGBM & 6.763 & 3.0 & $<$0.001 & 11.76 & $<$0.001 \\
+LSTM network & 6.785 & 2.7 & $<$0.001 & 11.85 & 0.073 \\
+\multicolumn{6}{l}{\textit{Expiry days (3{,}950 stock-days)}} \\
+Rolling mean (RM) & 7.952 & 0.0 &  & 13.85 &  \\
+RM, expiry days apart & 8.183 & $-$2.9 & 0.298 & 12.45 & $<$0.001 \\
+Exponential mean & 7.892 & 0.7 & $<$0.001 & 13.81 & 0.338 \\
+Component model (BDF) & 8.226 & $-$3.5 & $<$0.001 & 14.03 & 0.074 \\
+Linear (ridge) & 8.312 & $-$4.5 & 0.425 & 11.73 & $<$0.001 \\
+LightGBM & 8.106 & $-$1.9 & 0.715 & 11.40 & $<$0.001 \\
+LSTM network & 7.537 & 5.2 & 0.250 & 11.36 & $<$0.001 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Main test sample, split by whether the day is a monthly expiry day of the stock derivatives. MSE and gain as in Table~\ref{tab:accuracy}; tracking error as in Table~\ref{tab:vwap}. $p$: tests against the rolling mean on the daily cross-stock mean loss, Diebold--Mariano on ordinary days and paired $t$-tests on the expiry days, which are a month apart.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

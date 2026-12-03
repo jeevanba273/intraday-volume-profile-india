@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Robustness of the accuracy ranking}
+\label{tab:robust}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Variant & Exp. & BDF & Linear & LightGBM & LSTM \\
+\midrule
+Main sample & 0.7 & $-$3.5 & 2.4 & 2.7 & 2.8 \\
+Benchmark: rolling mean over 20 days & 3.0 & $-$1.1 & 4.6 & 5.0 & 5.1 \\
+Stocks with derivatives throughout & 0.6 & $-$2.8 & 2.5 & 2.9 & 3.0 \\
+30-minute bins & 0.8 & $-$4.5 & 2.7 & 3.3 & 3.3 \\
+2020 left out & 0.6 & $-$3.8 & 2.9 & 3.1 & 3.1 \\
+25 most traded stocks of 2015 & 0.7 & $-$4.2 & 2.8 & 3.1 & 3.0 \\
+25 least traded stocks of 2015 & 0.6 & $-$2.8 & 2.0 & 2.4 & 2.6 \\
+Opening bin left out of the loss & 0.5 & $-$2.3 & 1.4 & 1.8 & 2.1 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Gain (\%): one minus each model's total squared error of the bin shares over that of the rolling mean (the 20-day rolling mean in the second row), on the main test sample unless stated.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
