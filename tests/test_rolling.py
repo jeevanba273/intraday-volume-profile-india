@@ -69,3 +69,24 @@ def test_best_of_scores_every_forecast_on_the_same_days():
     a = sh.iloc[3:]
     assert mse["short"] == pytest.approx(float(((fcs["short"].iloc[3:] - a) ** 2).stack().mean()))
     assert best == "short" and mse["short"] < mse["long"]
+
+
+def _regime_change():
+    """Two years of shares that alternate every day (a short window chases noise, a long one is better), then a
+    year with a level shift; one stock, two bins."""
+    days = pd.bdate_range("2018-01-01", "2020-12-31")
+    rng = np.random.default_rng(0)
+    a = np.where(days.year < 2020, 0.5 + 0.2 * rng.standard_normal(len(days)).clip(-1, 1), 0.8)
+    idx = pd.MultiIndex.from_product([["X"], days], names=["symbol", "date"])
+    return pd.DataFrame({0: a, 1: 1 - a}, index=idx)
+
+
+def test_real_time_window_is_chosen_each_year_from_the_two_years_before_it():
+    sh = _regime_change()
+    f, chosen = R.rolling_mean_realtime(sh, [5, 100], test_years=[2020], lookback_years=2)
+    # chosen on 2018-2019, where a long window wins; the level shift of 2020 must not influence the choice
+    assert chosen == {2020: 100}
+    d = f.index.get_level_values("date")
+    assert d.min().year == 2020 and d.max().year == 2020
+    expected = R.rolling_mean(sh, 100)
+    assert np.allclose(f.to_numpy(), expected.loc[f.index].to_numpy())

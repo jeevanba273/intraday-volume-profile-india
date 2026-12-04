@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Gains by how much the stocks traded}
+\label{tab:gradient}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Stocks (2015 rank by traded value) & Stocks & Stock-days & Exp. & BDF & Linear & LightGBM & LSTM \\
+\midrule
+Ranks 1--26 & 25 & 40{,}499 & 0.7 & $-$4.2 & 2.8 & 3.1 & 3.0 \\
+Ranks 27--55 & 25 & 40{,}500 & 0.6 & $-$2.8 & 2.0 & 2.4 & 2.6 \\
+Ranks 56--85 & 26 & 41{,}823 & 0.7 & $-$2.4 & 2.1 & 2.5 & 2.9 \\
+Ranks 86--119 & 26 & 42{,}098 & 0.4 & $-$3.3 & 1.7 & 2.0 & 2.1 \\
+Ranks 121--155 & 26 & 41{,}652 & 0.6 & $-$3.2 & 1.7 & 2.3 & 2.5 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Gain (\%): one minus each model's total squared error of the bin shares over that of the rolling mean, within each group, on its stock-days of January 2020 to July 2026. Ranks 1 to 55: the main sample, split into its 25 most and 25 least traded stocks; ranks 56 to 155: the check on less traded stocks, split into terciles of 2015 traded value. Same models and settings in every group.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

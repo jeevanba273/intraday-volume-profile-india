@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Accuracy for less traded stocks (ranks 56 to 155 of 2015)}
+\label{tab:midcap}
+\footnotesize
+\begin{tabular}{lrrrrcrrc}
+\toprule
+Model & MSE & MAE & Slicing & Gain (\%) & 95\% interval & $p$, RM & $p$, Lin. & MCS \\
+\midrule
+Rolling mean (RM) & 10.438 & 1.932 & 3.1025 & 0.0 &  &  & $<$0.001 & no \\
+RM, expiry days apart & 10.501 & 1.940 & 3.1042 & $-$0.6 & [$-$0.7, $-$0.5] & $<$0.001 & $<$0.001 & no \\
+Exponential mean & 10.380 & 1.926 & 3.1017 & 0.6 & [0.5, 0.6] & $<$0.001 & $<$0.001 & no \\
+Pooled mean & 10.429 & 1.931 & 3.1023 & 0.1 & [0.1, 0.1] & $<$0.001 & $<$0.001 & no \\
+Component model (BDF) & 10.752 & 1.963 & 3.1073 & $-$3.0 & [$-$3.4, $-$2.7] & $<$0.001 & $<$0.001 & no \\
+Linear (ridge) & 10.249 & 1.918 & 3.0997 & 1.8 & [1.5, 2.2] & $<$0.001 &  & no \\
+Linear + trees & 10.230 & 1.917 & 3.0995 & 2.0 & [1.6, 2.3] & $<$0.001 & $<$0.001 & no \\
+LightGBM & 10.201 & 1.914 & 3.0989 & 2.3 & [2.0, 2.6] & $<$0.001 & $<$0.001 & no \\
+LSTM network & 10.177 & 1.908 & 3.0983 & 2.5 & [2.2, 2.8] & $<$0.001 & $<$0.001 & yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item The 78 NSE stocks ranked 56 to 155 by 2015 traded value that have one-minute bars from January 2016, on 125{,}573 stock-days from January 2020 to July 2026, forecast with the models and settings of Table~\ref{tab:accuracy}, unchanged and refitted yearly on these stocks; the protocol was fixed before the run. Day-ahead forecasts of each stock's share of the day's volume in each 15-minute bin, made after the close of the previous trading day. MSE and MAE: mean squared (in squared percentage points) and mean absolute (in percentage points) error of the bin shares, averaged over bins and stock-days. Slicing loss: minus the sum over bins of the actual share times the log of the forecast share (Brownlees, Cipollini and Gallo 2011). Gain: one minus the model's total squared error over the rolling mean's; 95\% interval: percentiles of a moving-block bootstrap over dates (blocks of 20 days, 2,000 draws). $p$: two-sided Diebold--Mariano $p$-values for the daily cross-stock mean squared error against the rolling mean (RM) and the linear model (Lin.), with Newey--West variance. MCS: in the 90\% model confidence set of Hansen, Lunde and Nason (2011) on the same daily losses.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

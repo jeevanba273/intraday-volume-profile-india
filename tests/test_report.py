@@ -20,6 +20,32 @@ def test_model_losses_use_the_rows_every_model_forecasts():
     assert out[("RM", "se")].iloc[0] == pytest.approx(100.0)
 
 
+def test_gains_by_group_score_each_group_on_its_own_stock_days():
+    actual = pd.DataFrame([[0.6, 0.4], [0.5, 0.5], [0.3, 0.7]], index=IDX, columns=[0, 1])
+    fcs = {"RM": pd.DataFrame([[0.5, 0.5]] * 3, index=IDX, columns=[0, 1]),
+           "GBM": pd.DataFrame([[0.6, 0.4], [0.5, 0.5], [0.5, 0.5]], index=IDX, columns=[0, 1])}
+    out = RP.gains_by_group(actual, fcs, {"A": "liquid", "B": "illiquid"})
+    # A: RM misses by 0.1 on day 1 only, GBM never misses -> gain 1; B: both miss by 0.2 -> gain 0
+    assert out.loc[("liquid", "GBM"), "r2"] == pytest.approx(1.0)
+    assert out.loc[("illiquid", "GBM"), "r2"] == pytest.approx(0.0)
+    assert out.loc[("liquid", "RM"), "n"] == 2 and out.loc[("illiquid", "RM"), "n"] == 1
+
+
+def test_rank_groups_split_by_rank_and_are_labelled_by_their_rank_range():
+    ranks = {"A": 56, "B": 57, "C": 60, "D": 61, "E": 70, "F": 155, "G": 100}
+    out = RP.rank_groups(ranks, 3)
+    assert [g for g, _ in out] == ["Ranks 56--60", "Ranks 61--70", "Ranks 100--155"]
+    assert out[0][1] == ["A", "B", "C"] and out[2][1] == ["G", "F"]
+
+
+def test_group_gains_from_saved_losses():
+    idx = pd.MultiIndex.from_tuples([("A", pd.Timestamp("2020-01-02")), ("B", pd.Timestamp("2020-01-02"))],
+                                    names=["symbol", "date"])
+    losses = pd.DataFrame({("RM", "se"): [4.0, 2.0], ("GBM", "se"): [3.0, 2.0]}, index=idx)
+    g = RP.group_gains(losses, ["A"], ["GBM"])
+    assert g == {"stocks": 1, "stock_days": 1, "GBM": pytest.approx(0.25)}
+
+
 def _synthetic(n_days=300, seed=0):
     rng = np.random.default_rng(seed)
     days = pd.bdate_range("2020-01-01", periods=n_days)

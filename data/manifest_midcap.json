@@ -1,0 +1,402 @@
+[
+ {
+  "file": "kite_1m/ADANIENT.parquet",
+  "bytes": 15791757,
+  "sha256": "1d4adbf68223040cdb34abb9ee2fa71c737b99bb2ca2c2efd4ae1296160fe642"
+ },
+ {
+  "file": "kite_1m/BHEL.parquet",
+  "bytes": 15898471,
+  "sha256": "a7370d1fbbbd9b20dca94b4c02f2c27f1805572ead7d32ae7bcf9a7ff6151ada"
+ },
+ {
+  "file": "kite_1m/ZEEL.parquet",
+  "bytes": 16661006,
+  "sha256": "0cd1ff7e87c27ba3899a8c5c2f1d9ce7df872cc7d804344dac810f57a2dca8fc"
+ },
+ {
+  "file": "kite_1m/ULTRACEMCO.parquet",
+  "bytes": 14420247,
+  "sha256": "0e8ddc67d905fd64aef8c4ccd3e9ec57261b93c2ecc8fd685ec35bc7b291b451"
+ },
+ {
+  "file": "kite_1m/IDEA.parquet",
+  "bytes": 14157429,
+  "sha256": "ec2fa914a5807e1d266ce71e758d918d83b9f78cba9343b26dcd07d8ab1d6fb8"
+ },
+ {
+  "file": "kite_1m/BOSCHLTD.parquet",
+  "bytes": 22234712,
+  "sha256": "001851879762fff066a5324dc4811dc897367bd9dbfeb6a122bc33948c1088b8"
+ },
+ {
+  "file": "kite_1m/UNITDSPR.parquet",
+  "bytes": 17015683,
+  "sha256": "13f823b8dec85079d2d39aa13fb549c40091911d698c7d5b2e17ca26fd59d6b3"
+ },
+ {
+  "file": "kite_1m/ABREL.parquet",
+  "bytes": 16631716,
+  "sha256": "346e0cbf7b0e5110d9fc4cf26efd3159a2638987cac47e06ba789c570ebed6e6"
+ },
+ {
+  "file": "kite_1m/HINDALCO.parquet",
+  "bytes": 16001555,
+  "sha256": "11e76fe734b0068c260619a985da685b8020706060f6ef275f0f97be0a21769a"
+ },
+ {
+  "file": "kite_1m/PNB.parquet",
+  "bytes": 15667217,
+  "sha256": "3d6ec2edd28c46927e1c801e9fc8bee0e5286558904c392d1b2ec002ebd7b469"
+ },
+ {
+  "file": "kite_1m/CANBK.parquet",
+  "bytes": 14622197,
+  "sha256": "abd1d6bb3f3223354528018f700f50263a794d12432cedcffeec1529d0af1937"
+ },
+ {
+  "file": "kite_1m/UNIONBANK.parquet",
+  "bytes": 14561168,
+  "sha256": "7f23ef8f64a0349778c806bfe0acdea4abef736d802ee7ba97746afdd818a849"
+ },
+ {
+  "file": "kite_1m/NTPC.parquet",
+  "bytes": 15290835,
+  "sha256": "e5d33de07b3ca6dc571b4590712aff5fd5df1ec2f9a99940b5d5e7c3166b73aa"
+ },
+ {
+  "file": "kite_1m/JSWSTEEL.parquet",
+  "bytes": 16436619,
+  "sha256": "b54bcd020d396bfc4b937906fc71a101a4ff92304f33504e819cd9780c6a9ef3"
+ },
+ {
+  "file": "kite_1m/RECLTD.parquet",
+  "bytes": 14623531,
+  "sha256": "4617bacaf3f3c6b485548d3b6bc35749372f1e2ff4c8e482adfa26ef6288e59f"
+ },
+ {
+  "file": "kite_1m/SHRIRAMFIN.parquet",
+  "bytes": 15368754,
+  "sha256": "6669b72282313deac9687c780027e0307aba6fa8f40c2949f990259db0e187e6"
+ },
+ {
+  "file": "kite_1m/JUSTDIAL.parquet",
+  "bytes": 16101476,
+  "sha256": "823c8c685048152f28058ada834fd67f8d465853daae648991e27da475047d88"
+ },
+ {
+  "file": "kite_1m/UNITECH.parquet",
+  "bytes": 10338083,
+  "sha256": "67e979a352c93d80013ee9411a2c60fb4cbfb024ff1db8409416d042cc792a41"
+ },
+ {
+  "file": "kite_1m/IOC.parquet",
+  "bytes": 14957875,
+  "sha256": "712ab0121a7a38baa9b090cfcd9d183cde082d900ac3710171239eae0ee150ad"
+ },
+ {
+  "file": "kite_1m/BEL.parquet",
+  "bytes": 14362094,
+  "sha256": "e6adab8f0ad2b52e252f19880e9d0b7f589cb57a68f4afea86ca3d3dedd1a596"
+ },
+ {
+  "file": "kite_1m/VOLTAS.parquet",
+  "bytes": 16135588,
+  "sha256": "03c28d5ab4c0e560c0d5dc47e89f25f98ab72ee2274630bf6fd8153c1504b439"
+ },
+ {
+  "file": "kite_1m/STAR.parquet",
+  "bytes": 15927806,
+  "sha256": "563688ca92fd0cd81e275582b233e11e03ae45193aec45880b55ac05b47564ec"
+ },
+ {
+  "file": "kite_1m/DISHTV.parquet",
+  "bytes": 12909635,
+  "sha256": "98fa1d3d74de64ca46c3f0215e708f591a432b5b10fac780da792131d7d3924b"
+ },
+ {
+  "file": "cash_history/CEATLTD.parquet",
+  "bytes": 16380250,
+  "sha256": "66a0117941344dd666dbb31515447360049f58e82f7f5d6d23e8b1065e5c8a63"
+ },
+ {
+  "file": "kite_1m/BANKINDIA.parquet",
+  "bytes": 14423982,
+  "sha256": "696f0e2ebd57931e8af124d1ea4d4df0ff1c7ad67ea5ae1415fea9ece4763bf0"
+ },
+ {
+  "file": "kite_1m/TVSMOTOR.parquet",
+  "bytes": 16556110,
+  "sha256": "c004fb2c34c05ce10f50182ab86c8d0dee8e16276701bc9857211c27ed0759ab"
+ },
+ {
+  "file": "kite_1m/SUNTV.parquet",
+  "bytes": 15650497,
+  "sha256": "9551f97ec390934c6560a82da4aa3900232d512ad0bc87dde3084b221d9fc806"
+ },
+ {
+  "file": "kite_1m/PFC.parquet",
+  "bytes": 14771918,
+  "sha256": "cf511879ddc278ff3462aebfc6ec3f5fa14664a971b6c0466a1da0ea505ca82d"
+ },
+ {
+  "file": "kite_1m/SPARC.parquet",
+  "bytes": 15352626,
+  "sha256": "d502c909f0d28397673216698325a1c2b2a81c03c3b4b9ddf4a89c8bb79db913"
+ },
+ {
+  "file": "kite_1m/APOLLOTYRE.parquet",
+  "bytes": 15231292,
+  "sha256": "ae21bde1eb0366b478b4cef1c240b72716b2ee66af279a2920a2f8bf67eade4d"
+ },
+ {
+  "file": "kite_1m/ARVIND.parquet",
+  "bytes": 14878313,
+  "sha256": "22225405cd290b399fa6b8fc1b2bf11c54156b94061a2dbe6d56132e57556a65"
+ },
+ {
+  "file": "kite_1m/EMBDL.parquet",
+  "bytes": 15272132,
+  "sha256": "acac8e9133174a1f3d8b3e839b377a0b85a8077f020132e68b32282b29fb862e"
+ },
+ {
+  "file": "kite_1m/BRITANNIA.parquet",
+  "bytes": 18194332,
+  "sha256": "5b236a6d5bc0303d7c184f613d16813006bfd46c0ce019b803a5412c3e1db4b2"
+ },
+ {
+  "file": "kite_1m/GAIL.parquet",
+  "bytes": 15071917,
+  "sha256": "b803d88a17dd2409588d9562d588b9788fa94448c0ee9cba93c35e7207c1a519"
+ },
+ {
+  "file": "kite_1m/NBCC.parquet",
+  "bytes": 15051596,
+  "sha256": "a91641c6402973f4209003a7174663168e6296dc9dd7aa0205cd18f9e4ae68d9"
+ },
+ {
+  "file": "kite_1m/AMBUJACEM.parquet",
+  "bytes": 15204080,
+  "sha256": "fb661d365a7e61d4a990737f647dc48a2bd95512ecac930f9618f163cf83da97"
+ },
+ {
+  "file": "kite_1m/CGPOWER.parquet",
+  "bytes": 14176156,
+  "sha256": "ba6d6370929b0274f1033d278a93775d65653595a290c2a72d93223dc30b6e8b"
+ },
+ {
+  "file": "kite_1m/ACC.parquet",
+  "bytes": 16208579,
+  "sha256": "958e4271dc9a3171c6c0eb3128e40dcb85bca639535bcc07ae0cbd2cdbf375ec"
+ },
+ {
+  "file": "kite_1m/JUBLFOOD.parquet",
+  "bytes": 15351630,
+  "sha256": "a2d8becfbd89d12ff266aba1ae20ff5002c60038c6dfd9b836bfd60673eebdd2"
+ },
+ {
+  "file": "kite_1m/IRB.parquet",
+  "bytes": 12417232,
+  "sha256": "25fe854fc681baec3dd55aa72e6254a1153fb2a41ae6449ce2c5de8b1861228b"
+ },
+ {
+  "file": "kite_1m/INDIGO.parquet",
+  "bytes": 17230070,
+  "sha256": "07ec0d27922dc7a53d07607619cf88e0b6ab4124b4ecd53058f348e8a58ab39b"
+ },
+ {
+  "file": "kite_1m/MRF.parquet",
+  "bytes": 22953306,
+  "sha256": "2a9268180bed307a542cb85b5d53f96fdbc73191f9544786985f98cb8cb5d2f5"
+ },
+ {
+  "file": "kite_1m/MARICO.parquet",
+  "bytes": 15000476,
+  "sha256": "cb12730fadbe15fe6974d5d4759b70dd115cd9ee2cb9ab2663ae2103b99c8476"
+ },
+ {
+  "file": "kite_1m/IDBI.parquet",
+  "bytes": 14088672,
+  "sha256": "0a52631345a8c4fa3f1f7eca5641724817830f5e7519c0d92d00c5c8538c14fb"
+ },
+ {
+  "file": "kite_1m/MCX.parquet",
+  "bytes": 10953621,
+  "sha256": "5e9f9b16235b9b5afbf2a2f2ff634b496487671efb4be887b78acef042363330"
+ },
+ {
+  "file": "kite_1m/SIEMENS.parquet",
+  "bytes": 17056407,
+  "sha256": "4227194a291927ebd471f1ccf79eb77970d9f3f0bb8666f911da8ec5476732e9"
+ },
+ {
+  "file": "kite_1m/HAVELLS.parquet",
+  "bytes": 16106015,
+  "sha256": "d220d618b9676eafb51c4b58ce5173f3d744e5b9cde04514da46b4f8dd5d474a"
+ },
+ {
+  "file": "kite_1m/NCC.parquet",
+  "bytes": 14591576,
+  "sha256": "7a79fe70b4fdcb84431beb2c55939f0dabd500e8299a6658674f610bc380b3c2"
+ },
+ {
+  "file": "kite_1m/BEML.parquet",
+  "bytes": 15444860,
+  "sha256": "599d46e9ce57f34654b70ba3127fc997bbfaba90d225457df1c5cf599831045e"
+ },
+ {
+  "file": "kite_1m/NESTLEIND.parquet",
+  "bytes": 14387104,
+  "sha256": "5977cb97894448c037699afe221feba424c68ff230d4ec642efd05743d281f66"
+ },
+ {
+  "file": "kite_1m/ZYDUSLIFE.parquet",
+  "bytes": 15607291,
+  "sha256": "84733379b2881ab3d4969073876787434b61a6493ba5a5f6aef660e17cc76ecc"
+ },
+ {
+  "file": "kite_1m/M_MFIN.parquet",
+  "bytes": 15121099,
+  "sha256": "7f388044c1caf91604dfeeb43c632e30871261e838c52a6d737c687bfc9dabda"
+ },
+ {
+  "file": "cash_history/M&MFIN.parquet",
+  "bytes": 14869293,
+  "sha256": "a7d90eabc6c2442d55c9ce836b876132f7c0e326ce046dc199cc1cd0ed75309d"
+ },
+ {
+  "file": "kite_1m/DIVISLAB.parquet",
+  "bytes": 17911281,
+  "sha256": "1803220c56ee6aae973a83a6fea8137b59680de9d2fa07accfda0a172f62554d"
+ },
+ {
+  "file": "kite_1m/CONCOR.parquet",
+  "bytes": 15174870,
+  "sha256": "0708f7fb690a7f454a91a8bd5d2e0dda7f86cdf245408f3699a5a24126c89b74"
+ },
+ {
+  "file": "kite_1m/DABUR.parquet",
+  "bytes": 15154600,
+  "sha256": "10e615f8e98236a32fe05fc9299bbd5ae73ec52177de454d83f4a259773d1c2f"
+ },
+ {
+  "file": "kite_1m/FEDERALBNK.parquet",
+  "bytes": 15637522,
+  "sha256": "ceddc0b63f6d94908d7b3425ce1b4a4682c3b98d90bd942d04bbc145afd6920a"
+ },
+ {
+  "file": "kite_1m/COLPAL.parquet",
+  "bytes": 16278226,
+  "sha256": "edf558013859b69c7abec881c19bd994168efc6011c18d9fe647ca701645a2dc"
+ },
+ {
+  "file": "kite_1m/TITAN.parquet",
+  "bytes": 17160277,
+  "sha256": "810aa73ccb8515c091cf817d2c66117aae01ae02293d531b17b50c1c82408e0d"
+ },
+ {
+  "file": "kite_1m/EXIDEIND.parquet",
+  "bytes": 14688153,
+  "sha256": "fd06f80a9ea61c10a2a587b7e7b017a7680a519a2eadbc38ed9d8547a86ba452"
+ },
+ {
+  "file": "cash_history/CHENNPETRO.parquet",
+  "bytes": 14096004,
+  "sha256": "ecff7ab25647ac6fecbbb7e267f291958afd207816e14671121ed23948dd2d25"
+ },
+ {
+  "file": "kite_1m/POWERGRID.parquet",
+  "bytes": 14513032,
+  "sha256": "52d5f6d3e0ac719b63f8896189b8f67cf7439dec410438735d5d0f6d7e63a01d"
+ },
+ {
+  "file": "kite_1m/APOLLOHOSP.parquet",
+  "bytes": 17799295,
+  "sha256": "9c82a339dfd8e74fa21bbd66f1015f71b566c593d5e445cdbda792314c51fa3b"
+ },
+ {
+  "file": "kite_1m/GMRAIRPORT.parquet",
+  "bytes": 14295503,
+  "sha256": "60f65988792f73211df5aab0fd8de1608d5d98116a20b5db23c0389ae51fe7c6"
+ },
+ {
+  "file": "cash_history/TITAGARH.parquet",
+  "bytes": 14231374,
+  "sha256": "9576ae928962726762e150b5464df71e9e5fed94b356f08ea6f6cb3396005dfd"
+ },
+ {
+  "file": "kite_1m/INDIACEM.parquet",
+  "bytes": 14937851,
+  "sha256": "ded156fa92bd8cf8f1d26d9342648f87414ab7669655459629ba6c9ad556d9d9"
+ },
+ {
+  "file": "kite_1m/BIOCON.parquet",
+  "bytes": 15083955,
+  "sha256": "4b63df818dfdc5081b05917676ed841962935e6c5b0906efacd3ec386de51780"
+ },
+ {
+  "file": "kite_1m/ADANIPOWER.parquet",
+  "bytes": 13068742,
+  "sha256": "d86b62b442d65138545f4c391c35c5d650032353eb2ceb2f3bd974f22c37380c"
+ },
+ {
+  "file": "kite_1m/CESC.parquet",
+  "bytes": 13858015,
+  "sha256": "faed24a65f69ccea5a763b4959ea8c8df7789d6ca3f7c392d3280ba1f3c57b83"
+ },
+ {
+  "file": "kite_1m/JSWENERGY.parquet",
+  "bytes": 14503330,
+  "sha256": "eb77bf12449a5a9450e6ba08f188b1d83d3c5cf1c61651df404324792c766555"
+ },
+ {
+  "file": "kite_1m/KSCL.parquet",
+  "bytes": 15343709,
+  "sha256": "ecd4beca41aa5ee00bfccf3a3cd74cf86a62daff7662294ecb8ee430addd683a"
+ },
+ {
+  "file": "kite_1m/BAJFINANCE.parquet",
+  "bytes": 12321175,
+  "sha256": "515ffd5c4abd68bc64d3e783426f71d688c5765d6f6b5d906ac4f7e5b449c171"
+ },
+ {
+  "file": "kite_1m/AJANTPHARM.parquet",
+  "bytes": 16280765,
+  "sha256": "6cc14287711dc06c716062200c4dc9357220789c586c91ed07762985faf9838e"
+ },
+ {
+  "file": "kite_1m/BATAINDIA.parquet",
+  "bytes": 16070636,
+  "sha256": "fd5595516e0557763bc2131512ff580edefda5f5999ce32022ab90350c262a50"
+ },
+ {
+  "file": "kite_1m/RPOWER.parquet",
+  "bytes": 13450491,
+  "sha256": "cde39c6a44d0944cc3c6a94fbd062efeab3994e2a1d317850246546047329bc1"
+ },
+ {
+  "file": "kite_1m/ARE_M.parquet",
+  "bytes": 15612404,
+  "sha256": "41542947c2691bbabe9c93662a57168f5fbfda49b507992fd69a1ff0b0d1c53f"
+ },
+ {
+  "file": "cash_history/ARE&M.parquet",
+  "bytes": 15310265,
+  "sha256": "bcf630df0214c2573c42e112a73a478f2729ba1cf4347a566a21ff8e2f8d6476"
+ },
+ {
+  "file": "cash_history/INTELLECT.parquet",
+  "bytes": 14737612,
+  "sha256": "95573709471c598a8089da1c705967fd6761f6636e348e2972c149e7edecb058"
+ },
+ {
+  "file": "kite_1m/TATAPOWER.parquet",
+  "bytes": 15634068,
+  "sha256": "adb173bec4e9f5cc83c01000d00fb233f5643dd8aede9343b8d58fb4bc32e345"
+ },
+ {
+  "file": "kite_1m/JUBLPHARMA.parquet",
+  "bytes": 15545411,
+  "sha256": "4c63f0e49859a9ee3f5b9411ef8be05cdeddfab4545cd2a2277e7b901b84d375"
+ }
+]

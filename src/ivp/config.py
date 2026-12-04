@@ -10,7 +10,11 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_config(path: Path | None = None) -> dict:
-    with open(path or ROOT / "configs" / "default.yaml", encoding="utf-8") as f:
+    """The configuration: `path`, else the file named by IVP_CONFIG (relative to the repository root unless
+    absolute), else configs/default.yaml."""
+    env = os.environ.get("IVP_CONFIG", "").strip()
+    path = path or (resolve(env) if env else ROOT / "configs" / "default.yaml")
+    with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 

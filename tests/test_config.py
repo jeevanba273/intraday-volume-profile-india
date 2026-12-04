@@ -14,6 +14,15 @@ def test_minute_dirs_reads_the_environment_first(monkeypatch, tmp_path):
     assert C.minute_dirs({"paths": {"minute_dirs": ["ignored"]}}) == [tmp_path / "x", tmp_path / "y"]
 
 
+def test_config_file_can_be_chosen_by_the_environment(monkeypatch, tmp_path):
+    alt = tmp_path / "alt.yaml"
+    alt.write_text("universe: {rank_from: 56}\n")
+    monkeypatch.setenv("IVP_CONFIG", str(alt))
+    assert C.load_config()["universe"]["rank_from"] == 56
+    monkeypatch.delenv("IVP_CONFIG")
+    assert "rank_from" not in C.load_config()["universe"]
+
+
 def test_minute_dirs_falls_back_to_the_config(monkeypatch):
     monkeypatch.delenv("IVP_MINUTE_DIRS", raising=False)
     assert C.minute_dirs({"paths": {"minute_dirs": ["a", "b"]}}) == [Path("a"), Path("b")]

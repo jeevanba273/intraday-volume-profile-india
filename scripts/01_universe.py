@@ -1,5 +1,7 @@
 """Choose the stocks: the 50 most traded NSE stocks of 2015 (cash-market traded value, known before the sample
-starts) among those with one-minute bars from January 2016. Output: data/derived/universe.json."""
+starts) among those with one-minute bars from January 2016; with rank_from/rank_to in the configuration (for example
+configs/midcap.yaml, chosen with IVP_CONFIG), every such stock in that window of the 2015 ranking instead.
+Output: data/derived/universe.json."""
 from __future__ import annotations
 
 import json
@@ -32,7 +34,8 @@ def main() -> None:
     year = cash[cash["date"].dt.year == u["rank_year"]]
     value = year.groupby("symbol")["value"].sum()
     first = first_minutes([C.resolve(p) for p in C.minute_dirs(cfg)])
-    chosen, report = U.select_universe(value, first, n=u["n"], start=u["minute_data_from"])
+    chosen, report = U.select_universe(value, first, n=u.get("n"), start=u["minute_data_from"],
+                                       rank_from=u.get("rank_from", 1), rank_to=u.get("rank_to"))
     rank = {s: int(r) for r, s in enumerate(value.sort_values(ascending=False).index, start=1)}
     out = {"rank_year": u["rank_year"], "n": u["n"], "symbols": chosen,
            "ranks": {s: rank[s] for s in chosen}, "skipped": report.to_dict("records"),

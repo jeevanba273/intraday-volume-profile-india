@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Settings chosen before the test period, and the computing environment}
+\label{tab:settings}
+\footnotesize
+\begin{tabular}{llll}
+\toprule
+Model & Setting & Chosen & Candidates \\
+\midrule
+Rolling mean & window (days) & 250 & 8 windows, 10 to 500 \\
+Exponential mean & half-life (days) & 60 & 6 half-lives, 10 to 250 \\
+Pooled mean & weight on the stock's own mean & 0.9 & 6 weights, 0 to 1 \\
+Component model & window (days); factors & 60; 1 & 5 windows, 20 to 250; IC$_{p2}$ \\
+Linear (ridge) & penalty (one regression per bin) & 10$^{4}$ & 7 penalties, 10$^{-1}$ to 10$^{5}$ \\
+LightGBM & leaves; learning rate; min.\ data per leaf; L2 & 7; 0.03; 300; 0 & 36 combinations \\
+LSTM network & hidden units; dropout; look-back (days) & 64; 0.3; 40 & 12 combinations \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Settings chosen once, on 2018--2019, with the learned models fitted on 2016--2017; the means and the component model need no fitting and are scored on 2018--2019. LightGBM also uses a feature fraction of 0.8; at each yearly refit the number of rounds is set by early stopping on the last training year (patience 200, at most 3,000 rounds), and the forecast averages five seeds, each tree seeing 80\% of the rows. The LSTM network is trained with Adam (learning rate 0.001, batches of 512, at most 50 epochs, early stopping with patience 5) and averages five seeds. Software: NumPy 2.4.6, pandas 2.3.3, scikit-learn 1.9.1, LightGBM 4.7.0, PyTorch 2.11.0, statsmodels 0.15.0, SciPy 1.17.1, Python 3.11.18. Machine: Intel(R) Core(TM) Ultra 9 185H, NVIDIA GeForce RTX 4070 Laptop GPU (used for the network), 31 GB of memory, Windows 11. The seven yearly refits took 33 minutes for the tree models and 12 minutes for the network; a later refit of the trees fitted to the linear model's errors took another 12 minutes.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

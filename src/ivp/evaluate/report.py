@@ -134,6 +134,44 @@ def model_losses(actual: pd.DataFrame, fcs: dict[str, pd.DataFrame], bin_vwap: p
     return pd.concat(parts, axis=1)
 
 
+def gains_over(actual: pd.DataFrame, fcs: dict[str, pd.DataFrame], bench: str = "RM") -> pd.DataFrame:
+    """Per model: mean squared error of the shares, gain (one minus the total squared error over the benchmark's)
+    and number of stock-days, on the stock-days every model forecasts."""
+    aligned = {m: PL.align_to_actual(f, actual) for m, f in fcs.items()}
+    rows = actual.index
+    for f in aligned.values():
+        rows = rows.intersection(f.index[f.notna().any(axis=1)])
+    se = {m: L.share_losses(actual.loc[rows], f.loc[rows])["se"] for m, f in aligned.items()}
+    return pd.DataFrame({m: {"se": s.mean(), "r2": L.r2_vs(se[bench], s), "n": len(s)} for m, s in se.items()}).T
+
+
+def gains_by_group(actual: pd.DataFrame, fcs: dict[str, pd.DataFrame], group_of: dict[str, str],
+                   bench: str = "RM") -> pd.DataFrame:
+    """`gains_over` within each group of stocks (index: group, model); stocks without a group are left out."""
+    sym = actual.index.get_level_values("symbol").map(group_of)
+    out = {g: gains_over(actual[sym == g], fcs, bench) for g in dict.fromkeys(group_of.values())}
+    return pd.concat(out, names=["group", "model"])
+
+
+def rank_groups(ranks: dict[str, int], parts: int) -> list[tuple[str, list[str]]]:
+    """The stocks in `parts` groups of nearly equal size by rank (most traded first), labelled by rank range."""
+    order = sorted(ranks, key=ranks.get)
+    out = []
+    for g in np.array_split(np.array(order, dtype=object), parts):
+        r = [ranks[s] for s in g]
+        out.append((f"Ranks {min(r)}--{max(r)}", list(g)))
+    return out
+
+
+def group_gains(losses: pd.DataFrame, stocks: list[str], models: list[str], bench: str = "RM") -> dict:
+    """From saved per-stock-day losses: one minus each model's total squared error over the benchmark's, on the
+    stock-days of `stocks`, with the number of stocks and stock-days."""
+    sub = losses[losses.index.get_level_values("symbol").isin(stocks)]
+    total = sub[(bench, "se")].sum()
+    return {"stocks": len(stocks), "stock_days": int(len(sub)),
+            **{m: float(1 - sub[(m, "se")].sum() / total) for m in models}}
+
+
 def swap_close(base: pd.DataFrame, close_from: pd.DataFrame, bins: tuple = (23, 24)) -> pd.DataFrame:
     """A schedule with `close_from`'s shares in `bins` and `base`'s shares elsewhere, rescaled so the day sums to
     one (which part of a schedule's tracking error comes from its closing allocation)."""

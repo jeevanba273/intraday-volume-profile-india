@@ -71,6 +71,9 @@ def main() -> None:
     net = json.loads((RES / "tuning_lstm.json").read_text())["best"]
     gate = json.loads((RES / "gate.json").read_text())
     longw = json.loads((RES / "long_window_check.json").read_text())
+    rt_windows = {int(k): v for k, v in load("rm_realtime_windows.json").items()}
+    timing_trees = json.loads((RES / "forecasts" / "timing_trees.json").read_text())
+    timing_lstm = json.loads((RES / "forecasts" / "timing_lstm.json").read_text())
     # the trees started from the linear forecast were refitted with an out-of-sample base for choosing the rounds
     rounds = json.loads((RES / "forecasts" / "timing_lingbm.json").read_text())
     acc = pd.read_parquet(EVAL / "accuracy.parquet")
@@ -117,6 +120,17 @@ def main() -> None:
               "robust": PT.robust(robust, ROBUST), "byyear": PT.by_year(by_year, YEARS)}
     if variants is not None:
         tables["variants"] = PT.variants(variants)
+    tables["eventtime"] = PT.event_time(settle["event_time"])
+    env_path = C.ROOT / "results" / "environment.json"
+    if env_path.exists():  # chosen settings, software, machine and run times (Computation and reproducibility)
+        fdir = C.ROOT / "results" / "forecasts"
+        secs = lambda name, key: sum(r[key] for r in json.loads((fdir / name).read_text()))  # noqa: E731
+        tables["settings"] = PT.settings({
+            "tuning": tune, "tuning_lstm": json.loads((C.ROOT / "results" / "tuning_lstm.json").read_text()),
+            "environment": json.loads(env_path.read_text()),
+            "run_minutes": {"trees": secs("timing_trees.json", "trees_s") / 60,
+                            "lstm": secs("timing_lstm.json", "lstm_s") / 60,
+                            "lingbm_refit": secs("timing_lingbm_oos.json", "trees_s") / 60}})
     for name, tex in tables.items():
         (PAPER / "tables" / f"{name}.tex").write_text(tex, encoding="utf-8")
 
@@ -180,6 +194,14 @@ def main() -> None:
         "LstmWinsHolm": str(holm["LSTM"]), "GbmWinsHolm": str(holm["GBM"]), "LinearWinsHolm": str(holm["Linear"]),
         "GbmRsqTwentyDay": PT.pct(robust.loc[("rolling mean over 20 days", "GBM"), "r2"]),
         "LstmRsqTwentyDay": PT.pct(robust.loc[("rolling mean over 20 days", "LSTM"), "r2"]),
+        "GbmRsqRealTime": PT.pct(robust.loc[("rolling mean, window chosen each year", "GBM"), "r2"]),
+        "LstmRsqRealTime": PT.pct(robust.loc[("rolling mean, window chosen each year", "LSTM"), "r2"]),
+        "RealTimeWindowLate": str(rt_windows[max(rt_windows)]),
+        "RealTimeWindowFirst": str(rt_windows[min(rt_windows)]),
+        "TreesMinutes": PT.num(sum(r["trees_s"] for r in timing_trees) / 60, 0),
+        "LstmMinutes": PT.num(sum(r["lstm_s"] for r in timing_lstm) / 60, 0),
+        "EventPre": PT.pct(-pd.Series({int(k): v for k, v in settle["event_time"].items()}).loc[:-1].mean()),
+        "EventPost": PT.pct(-pd.Series({int(k): v for k, v in settle["event_time"].items()}).loc[0:].mean()),
         "LinearShareOfGain": PT.num(100 * r2["Linear"] / r2["GBM"], 0),
         "GbmLinearGap": pp(boot["GBM-Linear|se"]["estimate"]), "GbmLinearCi": gap_ci("GBM-Linear|se"),
         "GbmLinearP": PT.prel(acc.loc["GBM", "dm_p_linear"]),
@@ -295,6 +317,47 @@ def main() -> None:
                        "FromTwentyP": PT.prel(f20["p_vs_ref"]),
                        "LstmOwnRsq": PT.pct(variants["LSTM-own"]["r2_vs_rm"]),
                        "LstmOwnP": PT.prel(variants["LSTM-own"]["p_vs_ref"])})
+    if (EVAL / "midcap.json").exists():  # the check on less traded stocks (scripts/13_midcap.py)
+        mid = load("midcap.json")
+        macc = pd.read_parquet(EVAL / "midcap_accuracy.parquet")
+        mboot = load("midcap_bootstrap.json")
+        mci = {m: tuple(v) for m, v in mid["ci"].items() if m in MODELS}
+        grad = pd.read_parquet(EVAL / "gradient.parquet")
+        note = (f"The {mid['stocks']} NSE stocks ranked {mid['rank_from']} to {mid['rank_to']} by 2015 traded value "
+                f"that have one-minute bars from January 2016, on {count(mid['test_stock_days'])} stock-days from "
+                "January 2020 to July 2026, forecast with the models and settings of Table~\\ref{tab:accuracy}, "
+                "unchanged and refitted yearly on these stocks; the protocol was fixed before the run.")
+        (PAPER / "tables" / "midcap.tex").write_text(PT.accuracy(
+            macc, MODELS, mci, label="tab:midcap", caption="Accuracy for less traded stocks (ranks 56 to 155 of 2015)",
+            sample_note=note), encoding="utf-8")
+        (PAPER / "tables" / "gradient.tex").write_text(PT.gradient(grad, ["RM-EW", "BDF", "Linear", "GBM", "LSTM"]),
+                                                       encoding="utf-8")
+        mr2, mh = macc["r2"], mid["wins_vs_rm_se_holm"]
+        g = grad.set_index("group")
+        mgap = lambda key: "[" + ", ".join(pp(x) for x in mboot[key]["ci"]) + "]"  # noqa: E731
+        macros |= {
+            "MidStocks": str(mid["stocks"]), "MidRankFrom": str(mid["rank_from"]), "MidRankTo": str(mid["rank_to"]),
+            "MidSkipped": str(mid["skipped_no_minute_data"]), "MidStockDays": count(mid["test_stock_days"]),
+            "MidDroppedPct": PT.num(100 * mid["stock_days_dropped"]
+                                    / (mid["stock_days_dropped"] + mid["stock_days_kept_main"]), 1),
+            "MidLinearRsq": PT.pct(mr2["Linear"]), "MidGbmRsq": PT.pct(mr2["GBM"]), "MidLstmRsq": PT.pct(mr2["LSTM"]),
+            "MidEwRsq": PT.pct(mr2["RM-EW"]), "MidBdfRsq": PT.pct(mr2["BDF"]), "MidLinGbmRsq": PT.pct(mr2["Lin+GBM"]),
+            "MidLinearCi": PT.interval(mci["Linear"]), "MidGbmCi": PT.interval(mci["GBM"]),
+            "MidLstmCi": PT.interval(mci["LSTM"]),
+            "MidGbmLinearGap": pp(mboot["GBM-Linear|se"]["estimate"]), "MidGbmLinearCi": mgap("GBM-Linear|se"),
+            "MidLstmLinearGap": pp(mboot["LSTM-Linear|se"]["estimate"]), "MidLstmLinearCi": mgap("LSTM-Linear|se"),
+            "MidLinearShareOfGain": PT.num(100 * mr2["Linear"] / mr2["GBM"], 0),
+            "MidLinearTeRed": PT.pct(macc.loc["Linear", "te_reduction"]),
+            "MidGbmTeRed": PT.pct(macc.loc["GBM", "te_reduction"]),
+            "MidLstmTeRed": PT.pct(macc.loc["LSTM", "te_reduction"]),
+            "MidLinearWinsHolm": str(mh["Linear"]), "MidGbmWinsHolm": str(mh["GBM"]), "MidLstmWinsHolm": str(mh["LSTM"]),
+            "GradGbmMin": PT.pct(g["GBM"].min()), "GradGbmMax": PT.pct(g["GBM"].max()),
+            "GradLstmMin": PT.pct(g["LSTM"].min()), "GradLstmMax": PT.pct(g["LSTM"].max()),
+            "GradLinearMin": PT.pct(g["Linear"].min()), "GradLinearMax": PT.pct(g["Linear"].max()),
+            "GradGbmTop": PT.pct(g["GBM"].iloc[0]), "GradGbmBottom": PT.pct(g["GBM"].iloc[-1]),
+            "MidRmMse": PT.num(macc.loc["RM", "se"], 2), "MainRmMse": PT.num(acc.loc["RM", "se"], 2)}
+        if not (mr2["LSTM"] > 0 and mr2["GBM"] > 0 and mr2["Linear"] > 0 and mr2["BDF"] < 0):
+            raise ValueError("the mid-cap text assumes positive learning gains and a negative component model")
     (PAPER / "numbers.tex").write_text(N.write(macros), encoding="utf-8")
     print(json.dumps(macros, indent=1))
 

@@ -67,25 +67,51 @@ def interval(ci) -> str:
     return "" if ci is None else f"[{pct(ci[0])}, {pct(ci[1])}]"
 
 
-def accuracy(acc: pd.DataFrame, models: list[str], ci: dict | None = None) -> str:
-    """Result 1: accuracy of the day-ahead share forecasts, with block-bootstrap intervals of the gain."""
+def accuracy(acc: pd.DataFrame, models: list[str], ci: dict | None = None, label: str = "tab:accuracy",
+             caption: str = "Accuracy of the volume-share forecasts", sample_note: str = "",
+             with_te: bool = False) -> str:
+    """Result 1: accuracy of the day-ahead share forecasts, with block-bootstrap intervals of the gain; with
+    `with_te` (for another sample of stocks), the reduction of the mean VWAP tracking error replaces the MAE and
+    slicing-loss columns, so the table keeps its width."""
     ci = ci or {}
-    rows = [row([LABEL[m], num(acc.loc[m, "se"], 3), num(acc.loc[m, "ae"], 3), num(acc.loc[m, "slicing"], 4),
-                 pct(acc.loc[m, "r2"]), interval(ci.get(m)), pval(acc.loc[m, "dm_p_rm"]),
-                 pval(acc.loc[m].get("dm_p_linear", float("nan"))), "yes" if bool(acc.loc[m, "in_mcs"]) else "no"])
+    rows = [row([LABEL[m], num(acc.loc[m, "se"], 3)]
+                + ([] if with_te else [num(acc.loc[m, "ae"], 3), num(acc.loc[m, "slicing"], 4)])
+                + [pct(acc.loc[m, "r2"]), interval(ci.get(m)), pval(acc.loc[m, "dm_p_rm"]),
+                   pval(acc.loc[m].get("dm_p_linear", float("nan"))), "yes" if bool(acc.loc[m, "in_mcs"]) else "no"]
+                + ([pct(acc.loc[m, "te_reduction"])] if with_te else []))
             for m in models]
-    header = row(["Model", "MSE", "MAE", "Slicing", r"Gain (\%)", r"95\% interval", "$p$, RM", "$p$, Lin.", "MCS"])
-    note = ("Day-ahead forecasts of each stock's share of the day's volume in each 15-minute bin, made after the "
-            "close of the previous trading day. MSE and MAE: mean squared (in squared percentage points) and mean "
-            "absolute (in percentage points) error of the bin shares, averaged over bins and stock-days. Slicing "
-            "loss: minus the sum over bins of the actual share times the log of the forecast share (Brownlees, "
-            "Cipollini and Gallo 2011). Gain: one minus the model's total squared error over the rolling mean's; "
+    header = row(["Model", "MSE"] + ([] if with_te else ["MAE", "Slicing"])
+                 + [r"Gain (\%)", r"95\% interval", "$p$, RM", "$p$, Lin.", "MCS"]
+                 + ([r"TE red.\ (\%)"] if with_te else []))
+    measures = ("MSE: mean squared error of the bin shares, in squared percentage points, averaged over bins and "
+                "stock-days. " if with_te else
+                "MSE and MAE: mean squared (in squared percentage points) and mean absolute (in percentage points) "
+                "error of the bin shares, averaged over bins and stock-days. Slicing loss: minus the sum over bins of "
+                "the actual share times the log of the forecast share (Brownlees, Cipollini and Gallo 2011). ")
+    note = (sample_note + (" " if sample_note else "")
+            + "Day-ahead forecasts of each stock's share of the day's volume in each 15-minute bin, made after the "
+            "close of the previous trading day. " + measures + "Gain: one minus the model's total squared error over the rolling mean's; "
             "95\\% interval: percentiles of a moving-block bootstrap over dates (blocks of 20 days, 2,000 draws). "
             "$p$: two-sided Diebold--Mariano $p$-values for the daily cross-stock mean squared error against the "
             "rolling mean (RM) and the linear model (Lin.), with Newey--West variance. MCS: in the 90\\% model "
-            "confidence set of Hansen, Lunde and Nason (2011) on the same daily losses.")
-    return wrap(rows, header, "lrrrrcrrc", "Accuracy of the volume-share forecasts", "tab:accuracy", note,
-                size="footnotesize")
+            "confidence set of Hansen, Lunde and Nason (2011) on the same daily losses."
+            + (" TE red.: one minus the mean VWAP tracking error of the schedule built from the forecast over the "
+               "rolling mean's." if with_te else ""))
+    return wrap(rows, header, "lrrcrrcr" if with_te else "lrrrrcrrc", caption, label, note, size="footnotesize")
+
+
+def gradient(gains: pd.DataFrame, models: list[str]) -> str:
+    """Gains over the rolling mean by group of stocks, from the most to the least traded of 2015."""
+    rows = [row([r["group"], str(int(r["stocks"])), f"{int(r['stock_days']):,}".replace(",", "{,}")]
+                + [pct(r[m]) for m in models])
+            for r in gains.to_dict("records")]
+    header = row(["Stocks (2015 rank by traded value)", "Stocks", "Stock-days"] + [SHORT.get(m, m) for m in models])
+    note = (r"Gain (\%): one minus each model's total squared error of the bin shares over that of the rolling mean, "
+            "within each group, on its stock-days of January 2020 to July 2026. Ranks 1 to 55: the main sample, split "
+            "into its 25 most and 25 least traded stocks; ranks 56 to 155: the check on less traded stocks, split "
+            "into terciles of 2015 traded value. Same models and settings in every group.")
+    return wrap(rows, header, "lrr" + "r" * len(models), "Gains by how much the stocks traded", "tab:gradient",
+                note)
 
 
 def vwap(acc: pd.DataFrame, models: list[str], dist: dict | None = None) -> str:
@@ -273,6 +299,7 @@ def stocks(ranks: dict[str, int], phases: dict[str, str], gaps: dict[str, str], 
 
 
 ROBUST = {"base": "Main sample", "rolling mean over 20 days": "Benchmark: rolling mean over 20 days",
+          "rolling mean, window chosen each year": "Benchmark: rolling mean, window chosen each year",
           "stocks with derivatives throughout": "Stocks with derivatives throughout",
           "30-minute bins": "30-minute bins", "2020 left out": "2020 left out",
           "25 most traded": "25 most traded stocks of 2015", "25 least traded": "25 least traded stocks of 2015",
@@ -285,5 +312,77 @@ def robust(r: pd.DataFrame, models: list[str]) -> str:
     rows = [row([ROBUST[v]] + [pct(r.loc[(v, m), "r2"]) for m in models]) for v in variants]
     header = row(["Variant"] + [SHORT[m] for m in models])
     note = (r"Gain (\%): one minus each model's total squared error of the bin shares over that of the rolling "
-            "mean (the 20-day rolling mean in the second row), on the main test sample unless stated.")
+            "mean, on the main test sample unless stated. In the benchmark rows the rolling mean is the 20-day one, "
+            "or one whose window is chosen again before each test year from the same grid (10 to 500 days) as the "
+            "window with the smallest squared error over the two previous years.")
     return wrap(rows, header, "l" + "r" * len(models), "Robustness of the accuracy ranking", "tab:robust", note)
+
+
+def event_time(ev: dict) -> str:
+    """The settlement comparison by month relative to each early stock's first physically settled expiry: mean
+    excess closing share of the stocks that had moved minus that of the stocks yet to move, in percentage points."""
+    gap = pd.Series({int(k): float(v) for k, v in ev.items()}).sort_index()
+    pre, post = gap[gap.index < 0], gap[gap.index >= 0]
+    rows = [row([num(k, 0), pct(v)]) for k, v in gap.items()]
+    rows += [r"\addlinespace",
+             row([f"Mean, months {num(pre.index.min(), 0)} to {num(pre.index.max(), 0)}", pct(pre.mean())]),
+             row([f"Mean, months {num(post.index.min(), 0)} to {num(post.index.max(), 0)}", pct(post.mean())]),
+             row(["Difference", pct(post.mean() - pre.mean())])]
+    note = ("Months relative to each early stock's first physically settled expiry (0: that expiry). Each entry is "
+            "the mean, over the early stocks observed that month, of the stock's excess closing share on the expiry "
+            "day minus the mean excess of the stocks of the October 2019 batch on the same day, in percentage "
+            "points, over the expiry days of January 2018 to September 2019; the settlement table of the main text "
+            "gives the fixed-effects estimates and the placebo. Few stocks enter each month (one in the first batch), so the "
+            "monthly entries are noisy.")
+    return wrap(rows, row(["Month", "Gap (pp)"]), "lr", "The settlement comparison by month around the move",
+                "tab:eventtime", note)
+
+
+SOFTWARE = {"python": "Python", "numpy": "NumPy", "pandas": "pandas", "scikit-learn": "scikit-learn",
+            "lightgbm": "LightGBM", "torch": "PyTorch", "statsmodels": "statsmodels", "scipy": "SciPy"}
+
+
+def _grid(values: dict, noun: str, fmt=lambda x: x) -> str:
+    keys = sorted(float(k) for k in values)
+    return f"{len(keys)} {noun}, {fmt(keys[0])} to {fmt(keys[-1])}"
+
+
+def _power10(x: float) -> str:
+    return f"10$^{{{int(round(math.log10(float(x))))}}}$"
+
+
+def settings(res: dict) -> str:
+    """Every setting chosen before the test period, what it was chosen from, and the software and machine used."""
+    t, net, env, mins = res["tuning"], res["tuning_lstm"], res["environment"], res["run_minutes"]
+    g, b = t["gbm"], net["best"]
+    whole = lambda x: f"{x:g}"  # noqa: E731
+    rows = [row(["Rolling mean", "window (days)", str(t["rm_window"]), _grid(t["rm_valid_mse"], "windows", whole)]),
+            row(["Exponential mean", "half-life (days)", str(t["ewma_halflife"]),
+                 _grid(t["ewma_valid_mse"], "half-lives", whole)]),
+            row(["Pooled mean", "weight on the stock's own mean", num(t["pool_weight"], 1),
+                 _grid(t["pool_valid_mse"], "weights", whole)]),
+            row(["Component model", "window (days); factors", f"{t['bdf_window']}; {t['bdf_factors']}",
+                 _grid(t["bdf_valid_mse"], "windows", whole) + r"; IC$_{p2}$"]),
+            row(["Linear (ridge)", "penalty (one regression per bin)", _power10(t["linear_alpha"]),
+                 _grid(t["linear_valid_mse"], "penalties", _power10)]),
+            row(["LightGBM", r"leaves; learning rate; min.\ data per leaf; L2",
+                 f"{g['num_leaves']}; {num(g['learning_rate'], 2)}; {g['min_data_in_leaf']}; {g['lambda_l2']:g}",
+                 f"{len(t['grid'])} combinations"]),
+            row(["LSTM network", "hidden units; dropout; look-back (days)",
+                 f"{b['hidden']}; {num(b['dropout'], 1)}; {b['lookback']}", f"{len(net['grid'])} combinations"])]
+    sw = env["software"]
+    soft = ", ".join(f"{SOFTWARE.get(k, k)} {v.split('+')[0]}" for k, v in sw.items())
+    note = ("Settings chosen once, on 2018--2019, with the learned models fitted on 2016--2017; the means and the "
+            "component model need no fitting and are scored on 2018--2019. LightGBM also uses a feature fraction of "
+            f"{num(g['feature_fraction'], 1)}; at each yearly refit the number of rounds is set by "
+            "early stopping on the last training year (patience 200, at most 3,000 rounds), and the forecast averages "
+            "five seeds, each tree seeing 80\\% of the rows. The LSTM network is trained with Adam (learning rate "
+            "0.001, batches of 512, at most 50 epochs, early stopping with patience 5) and averages five seeds. "
+            f"Software: {soft}. Machine: {esc(env['cpu'])}, {esc(env['gpu'])} (used for the network), "
+            f"{env['ram_gb']} GB of memory, {env['os']}. The seven yearly refits took {num(mins['trees'], 0)} minutes "
+            f"for the tree models and {num(mins['lstm'], 0)} minutes for the network"
+            + (f"; a later refit of the trees fitted to the linear model's errors took another "
+               f"{num(mins['lingbm_refit'], 0)} minutes" if "lingbm_refit" in mins else "") + ".")
+    return wrap(rows, row(["Model", "Setting", "Chosen", "Candidates"]), "llll",
+                "Settings chosen before the test period, and the computing environment", "tab:settings", note,
+                size="footnotesize")

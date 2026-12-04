@@ -22,3 +22,10 @@ def test_universe_with_too_few_eligible_names_returns_all_and_says_so():
     chosen, report = U.select_universe(*_inputs(), n=10, start="2016-01-31")
     assert chosen == ["A", "D", "E"]
     assert "only 3 of 10" in report.attrs["note"]
+
+
+def test_universe_can_take_every_eligible_name_in_a_rank_window():
+    # ranks 2 to 4 (B, C, D): B has no bars, C starts too late, so only D qualifies
+    chosen, report = U.select_universe(*_inputs(), n=None, start="2016-01-31", rank_from=2, rank_to=4)
+    assert chosen == ["D"]
+    assert report["symbol"].tolist() == ["B", "C"] and report.attrs["note"] == ""

@@ -56,6 +56,21 @@ def best_window(sh: pd.DataFrame, windows: list[int], start, end) -> tuple[int, 
     return best_of(sh, {w: rolling_mean(sh, w) for w in windows}, start, end)
 
 
+def rolling_mean_realtime(sh: pd.DataFrame, windows: list[int], test_years: list[int],
+                          lookback_years: int = 2) -> tuple[pd.DataFrame, dict[int, int]]:
+    """A rolling mean whose window is chosen again before each test year: the window of `windows` with the smallest
+    squared error over the `lookback_years` calendar years before it, using only those years. Returns the forecasts
+    for the days of the test years and the window chosen for each year."""
+    d = sh.index.get_level_values("date")
+    fcs = {w: rolling_mean(sh, w) for w in windows}
+    parts, chosen = [], {}
+    for y in test_years:
+        w, _ = best_of(sh, fcs, f"{y - lookback_years}-01-01", f"{y - 1}-12-31")
+        chosen[y] = int(w)
+        parts.append(fcs[w][d.year == y])
+    return pd.concat(parts).sort_index(), chosen
+
+
 def rolling_mean_calendar(sh: pd.DataFrame, expiry: pd.Series, window: int = 20,
                           expiry_window: int = 6) -> pd.DataFrame:
     """As `rolling_mean`, but an expiry day's forecast averages the stock's previous `expiry_window` expiry days and
